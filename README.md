@@ -16,7 +16,7 @@ Untuk menjalankan lokal, siapkan variabel yang sama di shell, lalu jalankan `pyt
 
 ## Gaya jawaban dari Discord
 
-Tambahkan `DISCORD_OWNER_ID` di Railway Variables. Isi dengan Discord User ID kamu, yang bisa disalin lewat **User Settings → Advanced → Developer Mode**, lalu klik kanan profilmu → **Copy User ID**. Deploy perubahan variabel sekali.
+Tambahkan `DISCORD_OWNER_ID` di Railway Variables. Isi dengan Discord User ID kamu, yang bisa disalin lewat **User Settings → Advanced → Developer Mode**, lalu klik kanan profilmu → **Copy User ID**. Untuk menetapkan nama pembuat dan owner yang disebut bot, tambahkan juga `DISCORD_OWNER_NAME` dengan nama publikmu. Deploy perubahan variabel sekali.
 
 - `sir ajarin: Pakai bahasa santai, jangan terlalu formal, jawab pendek.` menyimpan arahan baru untuk server tersebut. Arahan baru mengganti arahan sebelumnya.
 - `sir reset ajaran` mengembalikan gaya default.
