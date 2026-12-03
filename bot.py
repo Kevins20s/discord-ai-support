@@ -107,7 +107,9 @@ class SupportAI:
         for provider in providers:
             try:
                 async with asyncio.timeout(20):
-                    return read_reply(await provider(payload))
+                    reply = read_reply(await provider(payload))
+                    log.info("%s decision: %s", provider.__name__, "reply" if reply else "skip")
+                    return reply
             except httpx.HTTPStatusError as exc:
                 log.warning("%s returned HTTP %s", provider.__name__, exc.response.status_code)
             except (TimeoutError, httpx.RequestError, ValueError, KeyError, IndexError, TypeError) as exc:
@@ -140,7 +142,9 @@ class SupportBot(discord.Client):
             return
         content = message.clean_content.strip()
         if not content:
+            log.info("Ignored message without readable text in a configured channel.")
             return
+        log.info("Received text message in a configured channel.")
         key = {
             "channel_id": message.channel.id,
             "author_id": message.author.id,
@@ -159,6 +163,7 @@ class SupportBot(discord.Client):
                 return
             try:
                 await message.reply(answer, mention_author=False)
+                log.info("Discord reply sent.")
             except discord.HTTPException as exc:
                 log.warning("Discord reply failed (HTTP %s)", exc.status)
                 return
