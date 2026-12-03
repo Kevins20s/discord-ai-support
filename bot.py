@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 from datetime import datetime, timezone
 
 import discord
@@ -15,6 +16,9 @@ Read the latest message and the same customer's recent support turns.
 Reply automatically only when the customer is asking support for help, reporting a
 problem, or continuing a support case. Skip casual chat, greetings on their own,
 messages directed to another member, and chatter that needs no reply.
+A greeting followed by a support question needs a reply. For example, reply to
+'halo sir gmna cara order'. For an order question without enough store facts,
+ask what product the customer wants so you can help with the next step.
 Use the customer's language. Be concise. Ask one clarifying question when useful.
 Use only the store facts provided. Never invent prices, stock, order status or
 policies. Suggest contacting a human moderator for account-specific actions or
@@ -51,6 +55,14 @@ def read_reply(raw):
     if not isinstance(reply, str) or not reply.strip():
         raise ValueError("Invalid reply text")
     return reply.strip()[:1850]
+
+
+def order_clarification(message):
+    if re.search(r"\b(?:(?:gimana|gmna|gmn|bagaimana)\s+(?:cara\s+)?|cara\s+)(?:order|pesan|beli)(?:nya)?\b", message, re.IGNORECASE):
+        return "Halo! Mau order produk atau layanan yang mana, Kak?"
+    if re.search(r"\bhow\s+(?:do i|can i|to)\s+(?:place an order|order|buy)\b", message, re.IGNORECASE):
+        return "Hi! Which product or service would you like to order?"
+    return None
 
 
 class SupportAI:
@@ -108,6 +120,8 @@ class SupportAI:
             try:
                 async with asyncio.timeout(20):
                     reply = read_reply(await provider(payload))
+                    if reply is None:
+                        reply = order_clarification(latest_message)
                     log.info("%s decision: %s", provider.__name__, "reply" if reply else "skip")
                     return reply
             except httpx.HTTPStatusError as exc:
