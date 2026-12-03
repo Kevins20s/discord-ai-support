@@ -13,3 +13,12 @@ Asisten umum Discord dengan Python, Gemini sebagai AI default, DeepSeek sebagai 
 Riwayat yang berhasil dijawab disimpan sampai sekitar 7 hari dan dibatasi ke pengguna serta channel yang sama. AI menerima teks pesan terbaru dan maksimal 6 giliran sebelumnya. Jika DeepSeek gagal atau hasilnya tidak bisa dibaca, bot mencoba Gemini. Jika semua provider gagal, bot mencatat kegagalan dan membalas dengan pesan untuk mencoba lagi.
 
 Untuk menjalankan lokal, siapkan variabel yang sama di shell, lalu jalankan `python -m pip install -r requirements.txt` dan `python bot.py`. File `.env.example` adalah daftar variabel dan tidak dibaca otomatis.
+
+## Gaya jawaban dari Discord
+
+Tambahkan `DISCORD_OWNER_ID` di Railway Variables. Isi dengan Discord User ID kamu, yang bisa disalin lewat **User Settings → Advanced → Developer Mode**, lalu klik kanan profilmu → **Copy User ID**. Deploy perubahan variabel sekali.
+
+- `sir ajarin: Pakai bahasa santai, jangan terlalu formal, jawab pendek.` menyimpan arahan baru untuk server tersebut. Arahan baru mengganti arahan sebelumnya.
+- `sir reset ajaran` mengembalikan gaya default.
+
+Perintah ini hanya bisa dijalankan oleh akun owner di channel yang dikonfigurasi. Gaya tersimpan di MongoDB dan tetap tersedia setelah restart.
