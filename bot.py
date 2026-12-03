@@ -103,7 +103,8 @@ class SupportAI:
             {"recent_support_turns": history, "latest_message": latest_message},
             ensure_ascii=False,
         )
-        for provider in (self.deepseek, self.gemini):
+        providers = (self.deepseek, self.gemini) if self.deepseek_key else (self.gemini,)
+        for provider in providers:
             try:
                 async with asyncio.timeout(20):
                     return read_reply(await provider(payload))
@@ -179,7 +180,7 @@ class SupportBot(discord.Client):
 async def main():
     token = required("DISCORD_TOKEN")
     allowed_channels = channel_ids(required("DISCORD_CHANNEL_IDS"))
-    deepseek_key = required("DEEPSEEK_API_KEY")
+    deepseek_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     gemini_key = required("GEMINI_API_KEY")
     uri = required("MONGODB_URI")
     async with AsyncMongoClient(uri, serverSelectionTimeoutMS=5000, timeoutMS=8000) as mongo:
