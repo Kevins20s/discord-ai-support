@@ -22,3 +22,9 @@ Tambahkan `DISCORD_OWNER_ID` di Railway Variables. Isi dengan Discord User ID ka
 - `sir reset ajaran` mengembalikan gaya default.
 
 Perintah ini hanya bisa dijalankan oleh akun owner di channel yang dikonfigurasi. Gaya tersimpan di MongoDB dan tetap tersedia setelah restart.
+
+## Menambahkan pengetahuan dari Discord
+
+Owner bisa menggunakan `sir catat jadwal latihan: Latihan dimulai Sabtu pukul 16.00 WIB.`. Gunakan topik yang deskriptif, maksimal 60 karakter, dan isi maksimal 800 karakter. Catat ulang topik yang sama untuk memperbaruinya, atau pakai `sir hapus catatan jadwal latihan` untuk menghapusnya.
+
+Bot menyimpan catatan di MongoDB untuk server tersebut. Saat menjawab, bot mencari maksimal empat catatan yang cocok dari 100 catatan terakhir dan menggunakannya sebagai sumber fakta. Informasi dalam catatan dapat muncul di balasan yang relevan di channel bot. Ini tidak melatih ulang model Gemini. Perintah `sir ajarin:` mengatur gaya bicara saja.
